@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 
 from .dashboard import Dashboard
 from .modelfile_editor import ModelfileEditor
+from .model_manager import ModelManager
 from .tray import TrayManager
 
 
@@ -22,8 +23,8 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("LocalIa — Monitoring Ollama & ComfyUI")
-        self.resize(620, 750)
-        self.setMinimumSize(520, 560)
+        self.resize(640, 750)
+        self.setMinimumSize(540, 560)
 
         self._setup_ui()
         self._apply_dark_theme()
@@ -40,9 +41,11 @@ class MainWindow(QMainWindow):
         self._tabs = QTabWidget()
         self._dashboard = Dashboard(self)
         self._editor = ModelfileEditor(self)
+        self._manager = ModelManager(self)
 
         self._tabs.addTab(self._dashboard, "📊 Dashboard")
         self._tabs.addTab(self._editor, "🛠️ Créer un modèle")
+        self._tabs.addTab(self._manager, "🗑️ Modèles")
 
         layout.addWidget(self._tabs)
 
